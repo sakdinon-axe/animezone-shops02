@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>AnimeZone_2hd</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#111;--mut:#666;--line:#ddd;--card:#f5f5f5;--inv:#000;--invfg:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0b;--fg:#f2f2f2;--mut:#999;--line:#333;--card:#181818;--inv:#fff;--invfg:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0b0b;--fg:#f2f2f2;--mut:#999;--line:#333;--card:#181818;--inv:#fff;--invfg:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans Thai",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--inv);color:var(--invfg);font-size:13px;padding:6px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top button{background:none;border:0;color:inherit;cursor:pointer;text-decoration:underline}
+header{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:800;font-size:26px;letter-spacing:-1px}
+.logo span{background:var(--inv);color:var(--invfg);padding:0 8px;margin-right:4px}
+.search{flex:1;min-width:220px;display:flex;border:2px solid var(--fg)}
+.search input{flex:1;border:0;background:transparent;padding:10px;outline:0;min-width:0}
+.search button{border:0;background:var(--inv);color:var(--invfg);padding:0 18px;cursor:pointer;font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;padding:0 16px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;white-space:nowrap}
+nav button.on{border-color:var(--fg);font-weight:600}
+nav .x{padding:0 0 0 6px;color:var(--mut)}
+main{max-width:1200px;margin:0 auto;padding:16px}
+h2{margin:8px 0 14px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:var(--fg)}
+.img{aspect-ratio:1;background:var(--line);display:grid;place-items:center;font-size:56px;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.info{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p{font-weight:800;font-size:18px}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:2px solid var(--fg);background:var(--inv);color:var(--invfg);padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.o{background:transparent;color:var(--fg)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.panel{border:2px solid var(--fg);padding:14px;margin-bottom:18px;display:none}
+.panel.show{display:block}
+.panel label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+.panel input,.panel select,.panel textarea{width:100%;padding:9px;border:1px solid var(--fg);background:var(--bg)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.th{position:relative;width:78px;height:78px;border:1px solid var(--fg)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th b{position:absolute;top:-8px;right:-8px;background:var(--inv);color:var(--invfg);width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;font-size:12px;cursor:pointer}
+.gal{display:flex;flex-direction:column}
+.gal .img{flex:1}
+.gth{display:flex;gap:6px;padding:6px;overflow-x:auto}
+.gth img{width:54px;height:54px;object-fit:cover;border:2px solid transparent;cursor:pointer;opacity:.6}
+.gth img.on{border-color:var(--fg);opacity:1}
+.cnt{position:absolute;right:6px;bottom:6px;background:var(--inv);color:var(--invfg);font-size:12px;padding:2px 8px}
+.img{position:relative}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--inv);color:var(--invfg);padding:10px 16px;z-index:50;font-size:14px;max-width:90vw;text-align:center}
+.empty{color:var(--mut);padding:40px 0;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.show{display:flex}
+.box{background:var(--bg);border:2px solid var(--fg);max-width:820px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+.box .img{aspect-ratio:auto;min-height:280px}
+.box .body{padding:18px;display:flex;flex-direction:column;gap:10px}
+.box pre{white-space:pre-wrap;font-family:inherit;margin:0;color:var(--mut)}
+@media(max-width:640px){.box{grid-template-columns:1fr}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;border-radius:50px;padding:12px 20px}
+.chat{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:320px;max-width:calc(100vw - 32px);background:var(--bg);border:2px solid var(--fg);z-index:10;display:none;flex-direction:column}
+.chat.show{display:flex}
+.chat h4{margin:0;padding:10px 12px;background:var(--inv);color:var(--invfg)}
+.msgs{padding:10px;height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.m{padding:7px 10px;max-width:85%;border:1px solid var(--line);background:var(--card)}
+.m.me{align-self:flex-end;background:var(--inv);color:var(--invfg)}
+.chat form{display:flex;border-top:1px solid var(--fg)}
+.chat input{flex:1;border:0;padding:10px;background:transparent;outline:0;min-width:0}
+.chat form button{border:0;background:var(--inv);color:var(--invfg);padding:0 14px;cursor:pointer}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 8px}
+.qr button{border:1px solid var(--fg);background:none;padding:4px 8px;font-size:12px;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 16px 90px;text-align:center;color:var(--mut);font-size:13px}
+.own{display:none}.owner .own{display:inline-block}
+</style>
+</head>
+<body>
+<div class="top"><span> สอบถามทักไลน์ได้เลย</span><button id="ownerBtn">🔒 โหมดเจ้าของร้าน</button></div>
+<header>
+  <div class="logo"><span>Anime</span>Zone_2hd</div>
+  <div class="search"><input id="q" placeholder="ค้นหาเสื้ออนิเมะ..."><button id="go">ค้นหา</button></div>
+  <a class="btn ln" id="lineTop" target="_blank" rel="noopener">LINE</a>
+  <a class="btn o" id="igTop" target="_blank" rel="noopener">Instagram</a>
+</header>
+<nav id="nav"></nav>
+<main>
+  <div class="panel" id="addPanel">
+    <h2>➕ ลงขายเสื้อใหม่</h2>
+    <label>ชื่อสินค้า</label><input id="fT" placeholder="เช่น เสื้อยืด Naruto ไซส์ L">
+    <label>ราคา (บาท)</label><input id="fP" type="number" min="0" placeholder="350">
+    <label>หน้า / หมวดหมู่</label><select id="fG"></select>
+    <label>รายละเอียดเสื้อ</label><textarea id="fD" rows="4" placeholder="ไซส์ สี วัสดุ สภาพ..."></textarea>
+    <label>อัปโหลดรูปเสื้อ (สูงสุด 6 รูป · เลือกได้หลายรูปพร้อมกัน)</label><input id="fI" type="file" accept="image/*" multiple><div class="thumbs" id="thumbs"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="save">ลงขายสินค้า</button><button class="btn o" id="cancel">ปิด</button></div>
+  </div>
+  <div class="row own" style="margin-bottom:14px"><button class="btn" id="addBtn">➕ เพิ่มสินค้า</button><button class="btn o" id="pageBtn">📄 เพิ่มหน้าใหม่</button></div>
+  <h2 id="title"></h2>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>© AnimeZone_2hd · ติดต่อ LINE และ Instagram ได้ตลอด<br>ข้อมูลสินค้าบันทึกในเบราว์เซอร์ของเครื่องนี้</footer>
+
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+
+<button class="btn fab" id="fab">💬 แชทสอบถาม</button>
+<div class="chat" id="chat">
+  <h4>แชทกับ AnimeZone_2hd</h4>
+  <div class="msgs" id="msgs"><div class="m">สวัสดีครับ 👋 พิมพ์สอบถามรายละเอียดหรือราคาได้เลย ข้อความจะส่งต่อไปที่ LINE ร้าน</div></div>
+  <div class="qr"><button>ราคาเท่าไหร่?</button><button>มีไซส์อะไรบ้าง?</button><button>ส่งกี่วัน?</button></div>
+  <form id="cf"><input id="ci" placeholder="พิมพ์ข้อความ..."><button>ส่ง</button></form>
+</div>
+
+<script>
+/* ===== ตั้งค่าร้าน: แก้ตรงนี้ ===== */
+const LINE_ID = "monkey_07";    // ไอดีไลน์ของคุณ (ไม่ต้องใส่ @)
+const LINE_MODE = "personal";   // "personal" = ไอดีไลน์ส่วนตัว | "oa" = LINE Official Account
+const LINE_URL = "";            // (ไม่บังคับ) วางลิงก์โปรไฟล์ LINE ของคุณ เช่น https://line.me/ti/p/xxxx ถ้ามี จะใช้ลิงก์นี้ก่อน
+const IG_USER = "animezone_2hd";   // ชื่อ Instagram
+const OWNER_PIN = "1234";          // รหัสเข้าโหมดเจ้าของร้าน (เปลี่ยนได้)
+/* ================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY = "az2hd_v1";
+let S = { pages:["เสื้อยืด","ฮู้ดดี้"], items:[
+  {id:1,t:"เสื้อยืดลายอนิเมะ Oversize",p:390,g:"เสื้อยืด",d:"ผ้าคอตตอน 100% ไซส์ M-XL\nสีดำ ลายพิมพ์คมชัด",img:""},
+  {id:2,t:"ฮู้ดดี้ลายมังงะ ขาว-ดำ",p:790,g:"ฮู้ดดี้",d:"ผ้าสำลีหนานุ่ม ไซส์ L\nสภาพใหม่ ไม่เคยใส่",img:""},
+  {id:3,t:"เสื้อยืดวินเทจ Limited",p:450,g:"เสื้อยืด",d:"ไซส์ XL สีขาว\nหายาก มีจำนวนจำกัด",img:""}]};
+try { const r = localStorage.getItem(KEY); if (r) S = JSON.parse(r); } catch(e){}
+S.items.forEach(i => { if(!i.imgs) i.imgs = i.img ? [i.img] : []; });
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ alert("พื้นที่เก็บข้อมูลเต็ม ลองลบสินค้าเก่าหรือใช้รูปเล็กลง"); } };
+let cur = "ทั้งหมด", owner = false, imgs = [], ctx = "";
+const lid = LINE_ID.replace(/^@/,"");
+const lineUrl = t => LINE_URL || (LINE_MODE==="oa"
+  ? `https://line.me/R/oaMessage/@${encodeURIComponent(lid)}/?${encodeURIComponent(t||"สวัสดีครับ สนใจสินค้าที่ร้าน AnimeZone_2hd")}`
+  : `https://line.me/ti/p/~${encodeURIComponent(lid)}`);
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.append(d); setTimeout(()=>d.remove(),3500); }
+function copyMsg(t){ try{ navigator.clipboard.writeText(t).then(()=>toast("คัดลอกข้อความแล้ว วางในแชทไลน์ได้เลย 📋")); }catch(e){} }
+document.addEventListener("click", e => { const a = e.target.closest("a.ln"); if(a && LINE_MODE!=="oa" && a.dataset.msg) copyMsg(a.dataset.msg); });
+const baht = n => "฿" + Number(n).toLocaleString("th-TH");
+$("#lineTop").href = lineUrl(); $("#igTop").href = "https://ig.me/m/" + IG_USER;
+
+function renderNav(){
+  const all = ["ทั้งหมด", ...S.pages];
+  $("#nav").innerHTML = all.map(p => `<button class="${p===cur?"on":""}" data-p="${esc(p)}">${esc(p)}</button>${owner&&p!=="ทั้งหมด"?`<button class="x" data-del="${esc(p)}" title="ลบหน้า">✕</button>`:""}`).join("");
+  $("#fG").innerHTML = S.pages.map(p=>`<option>${esc(p)}</option>`).join("");
+}
+function render(){
+  renderNav();
+  const q = $("#q").value.trim().toLowerCase();
+  const list = S.items.filter(i => (cur==="ทั้งหมด"||i.g===cur) && (!q || (i.t+i.d).toLowerCase().includes(q)));
+  $("#title").textContent = (q?`ผลค้นหา "${q}" · `:"") + cur + ` (${list.length} รายการ)`;
+  $("#grid").innerHTML = list.length ? list.map(i=>`<div class="card" data-id="${i.id}">
+    <div class="img">${i.imgs[0]?`<img src="${i.imgs[0]}" alt="${esc(i.t)}">`:"👕"}${i.imgs.length>1?`<span class="cnt">📷 ${i.imgs.length}</span>`:""}</div>
+    <div class="info"><div class="t">${esc(i.t)}</div><div class="p">${baht(i.p)}</div>
+    <a class="btn ln" target="_blank" rel="noopener" data-msg="${esc("สนใจ: "+i.t+" ("+baht(i.p)+")")}" href="${esc(lineUrl("สนใจ: "+i.t+" ("+baht(i.p)+")"))}" onclick="event.stopPropagation()">ทักไลน์สั่งซื้อ</a></div></div>`).join("") : `<div class="empty">ยังไม่มีสินค้าในหน้านี้</div>`;
+}
+function openItem(id){
+  const i = S.items.find(x=>x.id==id); if(!i) return; ctx = i.t;
+  $("#box").innerHTML = `<div class="gal"><div class="img">${i.imgs[0]?`<img id="big" src="${i.imgs[0]}" alt="">`:"👕"}</div>${i.imgs.length>1?`<div class="gth">${i.imgs.map((m,k)=>`<img src="${m}" data-k="${k}" class="${k?"":"on"}" alt="">`).join("")}</div>`:""}</div>
+  <div class="body"><div class="mut">${esc(i.g)}</div><h2 style="margin:0">${esc(i.t)}</h2><div class="p" style="font-size:28px">${baht(i.p)}</div>
+  <pre>${esc(i.d)}</pre>
+  <a class="btn ln" target="_blank" rel="noopener" data-msg="${esc("สนใจ: "+i.t+" ("+baht(i.p)+")")}" href="${esc(lineUrl("สนใจ: "+i.t+" ("+baht(i.p)+")"))}">💚 ติดต่อ LINE ทันที</a>
+  <a class="btn o" target="_blank" rel="noopener" href="https://ig.me/m/${IG_USER}">📷 ทัก Instagram</a>
+  <button class="btn o" id="ask">💬 แชทสอบถามสินค้านี้</button>
+  ${owner?`<button class="btn o" id="rm">🗑 ลบสินค้า</button>`:""}
+  <button class="btn o" id="cl">ปิด</button></div>`;
+  $("#modal").classList.add("show");
+  $("#cl").onclick = () => $("#modal").classList.remove("show");
+  document.querySelectorAll(".gth img").forEach(t => t.onclick = () => { $("#big").src = t.src; document.querySelectorAll(".gth img").forEach(x=>x.classList.toggle("on", x===t)); });
+  $("#ask").onclick = () => { $("#modal").classList.remove("show"); $("#chat").classList.add("show"); $("#ci").focus(); };
+  if($("#rm")) $("#rm").onclick = () => { if(confirm("ลบสินค้านี้?")){ S.items = S.items.filter(x=>x.id!=id); save(); $("#modal").classList.remove("show"); render(); } };
+}
+$("#grid").onclick = e => { const c = e.target.closest(".card"); if(c) openItem(c.dataset.id); };
+$("#modal").onclick = e => { if(e.target.id==="modal") $("#modal").classList.remove("show"); };
+$("#nav").onclick = e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.del){ if(confirm("ลบหน้า "+b.dataset.del+" ? สินค้าในหน้านี้จะถูกลบด้วย")){ S.pages = S.pages.filter(p=>p!==b.dataset.del); S.items = S.items.filter(i=>i.g!==b.dataset.del); if(cur===b.dataset.del) cur="ทั้งหมด"; save(); render(); } return; }
+  cur = b.dataset.p; render();
+};
+$("#go").onclick = render; $("#q").onkeydown = e => { if(e.key==="Enter") render(); };
+
+$("#ownerBtn").onclick = () => {
+  if(!owner){ if(prompt("ใส่รหัสเจ้าของร้าน") !== OWNER_PIN) return alert("รหัสไม่ถูกต้อง"); owner = true; }
+  else owner = false;
+  document.body.classList.toggle("owner", owner);
+  $("#ownerBtn").textContent = owner ? "🔓 ออกจากโหมดเจ้าของร้าน" : "🔒 โหมดเจ้าของร้าน";
+  if(!owner) $("#addPanel").classList.remove("show");
+  render();
+};
+$("#addBtn").onclick = () => $("#addPanel").classList.add("show");
+$("#cancel").onclick = () => $("#addPanel").classList.remove("show");
+$("#pageBtn").onclick = () => {
+  const n = (prompt("ชื่อหน้าใหม่ เช่น แจ็คเก็ต, กางเกง") || "").trim();
+  if(!n || n==="ทั้งหมด" || S.pages.includes(n)) return;
+  S.pages.push(n); cur = n; save(); render();
+};
+const drawThumbs = () => { $("#thumbs").innerHTML = imgs.map((m,k)=>`<div class="th"><img src="${m}" alt=""><b data-k="${k}">✕</b></div>`).join(""); };
+$("#thumbs").onclick = e => { const b = e.target.closest("b"); if(b){ imgs.splice(+b.dataset.k,1); drawThumbs(); } };
+const shrink = f => new Promise(ok => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
+  const k = Math.min(1, 600/Math.max(im.width, im.height)), c = document.createElement("canvas");
+  c.width = im.width*k; c.height = im.height*k; c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  ok(c.toDataURL("image/jpeg", .7)); }; im.onerror = () => ok(null); im.src = r.result; }; r.readAsDataURL(f); });
+$("#fI").onchange = async e => {
+  const files = [...e.target.files], room = 6 - imgs.length;
+  if(files.length > room) alert("ใส่รูปได้สูงสุด 6 รูปต่อสินค้า (เหลือที่ว่าง " + room + " รูป)");
+  for(const f of files.slice(0, room)){ const d = await shrink(f); if(d) imgs.push(d); }
+  e.target.value = ""; drawThumbs();
+};
+$("#save").onclick = () => {
+  const t = $("#fT").value.trim(), p = $("#fP").value;
+  if(!t || p==="") return alert("กรุณาใส่ชื่อสินค้าและราคา");
+  if(!S.pages.length) return alert("กรุณาเพิ่มหน้าก่อน");
+  S.items.unshift({id:Date.now(), t, p:+p, g:$("#fG").value, d:$("#fD").value, imgs:imgs.slice()});
+  save(); imgs = []; drawThumbs(); ["fT","fP","fD","fI"].forEach(i=>$("#"+i).value="");
+  $("#addPanel").classList.remove("show"); render();
+};
+
+/* แชท: ตอบกลับเบื้องต้น แล้วส่งต่อข้อความไป LINE ร้าน */
+$("#fab").onclick = () => $("#chat").classList.toggle("show");
+function say(t, me){ const d = document.createElement("div"); d.className = "m"+(me?" me":""); d.textContent = t; $("#msgs").append(d); $("#msgs").scrollTop = 1e6; }
+function send(t){
+  if(!t.trim()) return; say(t, true);
+  const full = (ctx ? `[${ctx}] ` : "") + t;
+  say("รับข้อความแล้วครับ กำลังเปิด LINE ร้าน" + (LINE_MODE==="oa" ? "" : " (คัดลอกข้อความให้แล้ว กดวางในแชทได้เลย)") + " 💬");
+  if(LINE_MODE!=="oa") copyMsg(full);
+  window.open(lineUrl(full), "_blank");
+}
+$("#cf").onsubmit = e => { e.preventDefault(); send($("#ci").value); $("#ci").value = ""; };
+document.querySelector(".qr").onclick = e => { if(e.target.tagName==="BUTTON") send(e.target.textContent); };
+render();
+</script>
+</body>
+</html>
